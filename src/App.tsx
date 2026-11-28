@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Trash } from "lucide-react"
 
 type Priority_type = "Urgent" | "Moyenne" | "Basse";
 type Todo_type = {
@@ -40,7 +41,7 @@ function App() {
 
 
   }
-  console.log("Passage");
+  console.log(input, priority);
   console.log(todos);
   let filtredTodos: Todo_type[] = [];
 
@@ -48,57 +49,49 @@ function App() {
 
   return (
     <>
+      <div id="Page" className="m-auto w-2/3 bg-base-300 p-5 rounded-2xl gap-3 flex flex-col">
 
-
-
-
-      <div className="flex justify-center" >
-        <div className="w-2/3 flex flex-col gap-4 my-15 bg-base-300 p-5 rounded-2xl">
-          <div id="Recherche" className="flex gap-4">
-            <input
-              type="text"
-              className="input w-full"
-              placeholder="Ajouter une Tache"
-              value={input}
-              onChange={(e) => setInput(e.target.value)}
-            />
-            <select
-              className="select w-full"
-              value={priority}
-              onChange={(e) => setPriority(e.target.value)}
-
-            >
-              <option>Urgent</option>
-              <option>Moyenne</option>
-              <option>Basse</option>
-            </select>
-            <button
-              className="btn btn-primary"
-              onClick={addTodo}
-
-            >Ajouter</button>
-          </div>
-
-          <div id="Filter" className="flex justify-between" >
-            <div className="flex gap-2">
-              <button className="btn btn-soft">Tous (5)</button>
-              <button className="btn btn-primary">Urgent (5)</button>
-              <button className="btn btn-soft">Moyenne (5)</button>
-              <button className="btn btn-soft">Basse (5)</button>
-            </div>
-
-            <button className="btn btn-warning ">Supprimer</button>
-
-          </div>
-
-          <ul>
-            <li>Voir l'Assurance SAA</li>
-
-          </ul>
-
+        <div id="Formulaire" className="flex gap-x-3">
+          <input
+            className="input  w-full" type="text"
+            placeholder="Ajouter Une Tache"
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+          ></input>
+          <select className="select  w-full" value={priority}>
+            <option>Urgent</option>
+            <option>Moyenne</option>
+            <option>Basse</option>
+          </select>
+          <button
+            className="btn btn-primary"
+            onClick={addTodo}
+          >Ajouter</button>
         </div>
-      </div>
 
+        <div id="Filter" className="flex  justify-between">
+          <div className="flex gap-x-3">
+            <button className="btn btn-soft">Tous (5)</button>
+            <button className="btn btn-primary">Tous (5)</button>
+            <button className="btn btn-soft">Tous (5)</button>
+            <button className="btn btn-soft">Tous (5)</button>
+          </div>
+          <button className="btn btn-warning">Finir La Selection</button>
+        </div>
+
+        <ul id="TodoList" className="divide-y divide-primary/20 " >
+          <li className="flex justify-between items-center p-3">
+            <label className="flex gap-x-2  items-center">
+
+              <input type="checkbox" className="checkbox checkbox-primary checkbox-sm" ></input>
+              <span className="font-bold">Voir L'Assurance SAA</span>
+              <span className="badge badge-accent text-xs">Urgente</span>
+            </label>
+            <button className="btn btn-soft btn-error btn-sm"><Trash className="w-4 h-4" /></button>
+          </li>
+        </ul>
+
+      </div>
     </>
   )
 }
