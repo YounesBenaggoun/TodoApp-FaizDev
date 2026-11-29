@@ -49,9 +49,9 @@ function App() {
 
   return (
     <>
-      <div id="Page" className="m-auto w-2/3 bg-base-300 p-5 rounded-2xl gap-3 flex flex-col">
+      <div id="Page" className="lg:m-auto gap-3 sm:w-full lg:w-2/3 bg-base-300 p-5 rounded-2xl  flex flex-col">
 
-        <div id="Formulaire" className="flex gap-x-3">
+        <div id="Formulaire" className="flex gap-3  lg:flex-row flex-col">
           <input
             className="input  w-full" type="text"
             placeholder="Ajouter Une Tache"
@@ -69,26 +69,50 @@ function App() {
           >Ajouter</button>
         </div>
 
-        <div id="Filter" className="flex  justify-between">
-          <div className="flex gap-x-3">
+        <div id="Filter" className="flex flex-col gap-3   justify-between sm:flex-row">
+          <div className=" flex-col grid grid-cols-2 sm:flex sm:flex-row lg:flex lg:flex-row gap-3 ">
             <button className="btn btn-soft">Tous (5)</button>
-            <button className="btn btn-primary">Tous (5)</button>
-            <button className="btn btn-soft">Tous (5)</button>
-            <button className="btn btn-soft">Tous (5)</button>
+            <button className="btn btn-primary">Urgente (5)</button>
+            <button className="btn btn-soft">Moyenne (5)</button>
+            <button className="btn btn-soft">Basse (5)</button>
           </div>
           <button className="btn btn-warning">Finir La Selection</button>
         </div>
 
-        <ul id="TodoList" className="divide-y divide-primary/20 " >
-          <li className="flex justify-between items-center p-3">
-            <label className="flex gap-x-2  items-center">
+
+        <ul id="TodoList" className="divide-y divide-primary/20  " >
+          <li className="flex justify-between items-center gap-3 p-3 ">
+            <label className="flex  items-start gap-3  ">
 
               <input type="checkbox" className="checkbox checkbox-primary checkbox-sm" ></input>
-              <span className="font-bold">Voir L'Assurance SAA</span>
-              <span className="badge badge-accent text-xs">Urgente</span>
+
+              <div className="flex flex-col  sm:flex-row sm:items-center sm: min-w-0  gap-3 ">
+                <span className="font-bold wrap-break-word">Voir L'Assurance SAA Liste 2 pour la word Break and All And Video For YouTube</span>
+                <span className="badge badge-accent text-xs">Urgente</span>
+              </div>
             </label>
+
             <button className="btn btn-soft btn-error btn-sm"><Trash className="w-4 h-4" /></button>
           </li>
+
+          <li className="flex justify-between items-center gap-3 p-3 ">
+            <label className="flex  items-start gap-3  ">
+
+              <input type="checkbox" className="checkbox checkbox-primary checkbox-sm" ></input>
+
+              <div className="flex flex-col  sm:flex-row sm:items-center sm: min-w-0   gap-3   ">
+                <span className="font-bold wrap-break-word">Voir L'Assurance SAA Liste 2 pour la word Break and All And Video For YouTube</span>
+                <span className="badge badge-accent text-xs">Urgente</span>
+              </div>
+            </label>
+
+            <button className="btn btn-soft btn-error btn-sm"><Trash className="w-4 h-4" /></button>
+          </li>
+
+
+
+
+
         </ul>
 
       </div>
