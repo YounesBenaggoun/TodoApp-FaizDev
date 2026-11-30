@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
-import { Trash } from "lucide-react"
+
+import List from "./Components/list.tsx";
+import Badge from "./Components/Badge.tsx";
 
 type Priority_type = "Urgent" | "Moyenne" | "Basse";
 type Todo_type = {
@@ -23,6 +25,7 @@ function App() {
 
   }, [todos]);
 
+  console.log(todos);
   function addTodo() {
     if (input.trim() == "") {
       return false;
@@ -34,17 +37,17 @@ function App() {
     }
 
     const newTodos = [newTodo, ...todos];
-    setTodos(newTodos);
-    console.log(todos);
+
 
 
 
 
   }
-  console.log(input, priority);
-  console.log(todos);
-  let filtredTodos: Todo_type[] = [];
 
+  let filtredTodos: Todo_type[] = [];
+  const functionTest = () => {
+    console.log("function Test");
+  }
 
 
   return (
@@ -78,36 +81,17 @@ function App() {
           </div>
           <button className="btn btn-warning">Finir La Selection</button>
         </div>
+        
+        <Badge name="younes" >myChild</Badge>
 
 
         <ul id="TodoList" className="divide-y divide-primary/20  " >
-          <li className="flex justify-between items-center gap-3 p-3 ">
-            <label className="flex  items-start gap-3  ">
 
-              <input type="checkbox" className="checkbox checkbox-primary checkbox-sm" ></input>
+          {todos.map((element) => (
+            <List one="out of string" two="send" three={input} fun={functionTest} >le Children</List>
+          ))}
 
-              <div className="flex flex-col  sm:flex-row sm:items-center sm: min-w-0  gap-3 ">
-                <span className="font-bold wrap-break-word">Voir L'Assurance SAA Liste 2 pour la word Break and All And Video For YouTube</span>
-                <span className="badge badge-accent text-xs">Urgente</span>
-              </div>
-            </label>
 
-            <button className="btn btn-soft btn-error btn-sm"><Trash className="w-4 h-4" /></button>
-          </li>
-
-          <li className="flex justify-between items-center gap-3 p-3 ">
-            <label className="flex  items-start gap-3  ">
-
-              <input type="checkbox" className="checkbox checkbox-primary checkbox-sm" ></input>
-
-              <div className="flex flex-col  sm:flex-row sm:items-center sm: min-w-0   gap-3   ">
-                <span className="font-bold wrap-break-word">Voir L'Assurance SAA Liste 2 pour la word Break and All And Video For YouTube</span>
-                <span className="badge badge-accent text-xs">Urgente</span>
-              </div>
-            </label>
-
-            <button className="btn btn-soft btn-error btn-sm"><Trash className="w-4 h-4" /></button>
-          </li>
 
 
 
