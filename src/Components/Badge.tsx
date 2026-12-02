@@ -1,26 +1,36 @@
-import React from 'react'
+
 import { useEffect, useState } from 'react'
-
-
-
-
-
 
 const Badge = ({ name = "defaut name", children = "Le defaut Child" }) => {
 
     const [score, setScore] = useState(0);
+    const [isRunning, setIsRunning] = useState(false);
+
     useEffect(() => {
-        console.log("le Composant Badge est Montée");
+        let interval: ReturnType<typeof setInterval> | undefined;
 
-        return () => {
-            console.log("Composant Démonté")
+        if (isRunning) {
+            interval = setInterval(() => {
+                setScore((prevScore) => prevScore + 1);
+            }, 1000);
+
+            console.log("Compteur démarré ...");
         }
-    }, [score]);
+        return () => {
+            if (interval) {
+                clearInterval(interval);
+                console.log("Compteur arrêté");
+            }
+        };
+    }, [isRunning]);
 
-    const incrementation = () => {
-        setScore(score + 1);
+    const Toggle = function () {
+        if (isRunning) {
+            setIsRunning(false);
+        } else {
+            setIsRunning(true);
+        }
     }
-
 
     return (
         <div className='flex flex-col border-2 p-4 gap-3'>Hello {name} Le Compteur affiche = {score}
@@ -28,13 +38,14 @@ const Badge = ({ name = "defaut name", children = "Le defaut Child" }) => {
                 {children}
             </div>
             <div className='btn btn-primary w-fit'>
-                00:06
+                {score}
             </div>
             <div className='flex gap-3'>
-                <button className='btn btn-error' onClick={incrementation}>+</button>
-                <button className='btn btn-error'>-</button>
-                <button className='btn btn-warning'>Reset</button>
-                <button className='btn btn-accent'>Stop</button>
+                <button className='btn btn-error' onClick={() => setScore(score + 1)}>+</button>
+                <button className='btn btn-error' onClick={() => setScore(score - 1)}>-</button>
+                <button className='btn btn-success'>Start</button>
+                <button className='btn btn-warning' onClick={() => setScore(0)} >Reset</button>
+                <button className='btn btn-accent' onClick={Toggle} >Stop</button>
             </div>
 
         </div>

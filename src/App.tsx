@@ -1,6 +1,8 @@
 
 import { useEffect, useState } from "react";
 
+import MusicPlayer from "./Components/MusicPlayer.tsx";
+
 import List from "./Components/list.tsx";
 import Badge from "./Components/Badge.tsx";
 
@@ -44,6 +46,7 @@ function App() {
 
   }
 
+
   let filtredTodos: Todo_type[] = [];
   const functionTest = () => {
     console.log("function Test");
@@ -52,7 +55,10 @@ function App() {
 
   return (
     <>
-      <div id="Page" className="lg:m-auto gap-3 sm:w-full lg:w-2/3 bg-base-300 p-5 rounded-2xl  flex flex-col">
+      <MusicPlayer />
+
+
+      {/* <div id="Page" className="lg:m-auto gap-3 sm:w-full lg:w-2/3 bg-base-300 p-5 rounded-2xl  flex flex-col">
 
         <div id="Formulaire" className="flex gap-3  lg:flex-row flex-col">
           <input
@@ -77,11 +83,11 @@ function App() {
             <button className="btn btn-soft">Tous (5)</button>
             <button className="btn btn-primary">Urgente (5)</button>
             <button className="btn btn-soft">Moyenne (5)</button>
-            <button className="btn btn-soft">Basse (5)</button>
+            <button className="btn btn-soft" >Basse (5)</button>
           </div>
           <button className="btn btn-warning">Finir La Selection</button>
         </div>
-        
+
         <Badge name="younes" >myChild</Badge>
 
 
@@ -99,7 +105,7 @@ function App() {
 
         </ul>
 
-      </div>
+      </div> */}
     </>
   )
 }
